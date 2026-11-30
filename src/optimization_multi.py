@@ -26,7 +26,7 @@
 from CADETProcess.optimization import OptimizationProblem
 optimization_problem = OptimizationProblem('batch_elution_multi')
 
-from examples.batch_elution.process import process
+from process import process
 optimization_problem.add_evaluation_object(process)
 
 optimization_problem.add_variable('cycle_time', lb=10, ub=600)
@@ -100,7 +100,6 @@ optimization_problem.add_objective(
 def callback(fractionation, individual, evaluation_object, callbacks_dir):
     fractionation.plot_fraction_signal(
         file_name=f'{callbacks_dir}/{individual.id}_{evaluation_object}_fractionation.png',
-        show=False
     )
 
 optimization_problem.add_callback(
